@@ -172,4 +172,4 @@ Code and data: [GitHub](https://github.com/KantaHayashiAI/jev-does-not-play-dice
 
 ## Follow-up
 
-After publishing this article, I ran the same inputs through the decision APIs from Liquid, OpenAI, and Google. In the die-roll experiment, the average reported probabilities were 82.9% for Jev, 62.2% for Liquid, and 47.8% for OpenAI, all well above the true probability of 16.7%. Gemini Decision 1 was the only one that came close, at 18.1%. Maybe Gemini Decision 1 was trained to roll dice. [Comparison results (GitHub)](https://github.com/KantaHayashiAI/jev-does-not-play-dice#results-across-decision-apis)
+After publishing this article, I ran the same inputs through the decision APIs from Liquid, OpenAI, and Google. In the die-roll experiment, the average reported probabilities were 82.9% for Jev, 62.2% for Liquid, and 47.8% for OpenAI, all well above the true probability of 16.7%. Gemini Decision 1 was the only one that came close, at 18.1%. Probably Gemini Decision 1 was trained to roll dice. [Comparison results (GitHub)](https://github.com/KantaHayashiAI/jev-does-not-play-dice#results-across-decision-apis)
