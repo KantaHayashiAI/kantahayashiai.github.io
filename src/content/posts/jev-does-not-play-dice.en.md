@@ -164,10 +164,14 @@ TypeSafe itself asks users to validate performance in their own domain in its [o
 3. **Do not let the model overwrite numbers from the source document**
    If you want to pass a forecast number from a document to the next step, do not replace it with a classifier's probability. Use a setup that extracts and keeps the original number.
 
-**"A fast and cheap decision maker" and "a number you can trust unconditionally" are two completely different things.**
-
 ---
 
 Code and data: [GitHub](https://github.com/KantaHayashiAI/jev-does-not-play-dice)
 
 *Originally written in Japanese ([original on note](https://note.com/kantahayashiai/n/n4c54eed30787)). Translated into English with the help of an LLM.*
+
+## Follow-up
+
+After publishing this, I ran the same prompts through the decision APIs from Liquid, OpenAI, and Google. All four models got about 18 to 19% of the hidden die rolls right. The average probability each model gave to the face it picked was 82.9% for Jev, 62.2% for Liquid, 47.8% for OpenAI, and 18.1% for Gemini Decision 1. The true probability was 16.7%.
+
+Google emphasized calibration in its launch announcement, and Gemini was the only model to come close to 1/6 on this Choice test. The yes/no results were different. On the question about one of 20 equally likely outcomes, OpenAI returned 5.0%, while Gemini averaged 39.7%. [Google's announcement](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/) · [Full results](https://github.com/KantaHayashiAI/jev-does-not-play-dice#results-across-decision-apis)
