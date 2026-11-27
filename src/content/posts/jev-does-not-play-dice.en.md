@@ -172,6 +172,4 @@ Code and data: [GitHub](https://github.com/KantaHayashiAI/jev-does-not-play-dice
 
 ## Follow-up
 
-After publishing this, I ran the same prompts through the decision APIs from Liquid, OpenAI, and Google. All four models got about 18 to 19% of the hidden die rolls right. The average probability each model gave to the face it picked was 82.9% for Jev, 62.2% for Liquid, 47.8% for OpenAI, and 18.1% for Gemini Decision 1. The true probability was 16.7%.
-
-Google emphasized calibration in its launch announcement, and Gemini was the only model to come close to 1/6 on this Choice test. The yes/no results were different. On the question about one of 20 equally likely outcomes, OpenAI returned 5.0%, while Gemini averaged 39.7%. [Google's announcement](https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/) · [Full results](https://github.com/KantaHayashiAI/jev-does-not-play-dice#results-across-decision-apis)
+After publishing this article, I ran the same inputs through the decision APIs from Liquid, OpenAI, and Google. In the die-roll experiment, the average reported probabilities were 82.9% for Jev, 62.2% for Liquid, and 47.8% for OpenAI, all well above the true probability of 16.7%. Gemini Decision 1 was the only one that came close, at 18.1%. Maybe Gemini Decision 1 was trained to roll dice. [Comparison results (GitHub)](https://github.com/KantaHayashiAI/jev-does-not-play-dice#results-across-decision-apis)
