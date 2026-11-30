@@ -173,8 +173,6 @@ I am deeply grateful to the **LLM-jp** team for releasing LLM-jp Corpus v4, and 
 
 ## Citation
 
-If you use ClimbLab-Ja, ClimbMix-Ja, or reference this write-up, please cite:
-
 ```bibtex
 @misc{hayashi2026climblabmixja,
   author       = {Hayashi, Kanta},
