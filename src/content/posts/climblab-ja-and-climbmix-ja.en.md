@@ -171,6 +171,11 @@ Aggressive selection raises token efficiency under a fixed compute budget, yet i
 
 I am deeply grateful to the **LLM-jp** team for releasing LLM-jp Corpus v4, and to the **NVIDIA** research team behind Nemotron-CLIMB. This work was supported by The Nippon Foundation HUMAI Program. I also thank the developers and open-source communities behind the models, Japanese benchmarks, and tooling used throughout this project.
 
+## Datasets
+
+- **ClimbLab-Ja (~361B tokens):** [KantaHayashiAI/ClimbLab-Ja](https://huggingface.co/datasets/KantaHayashiAI/ClimbLab-Ja)
+- **ClimbMix-Ja (~115B tokens):** [KantaHayashiAI/ClimbMix-Ja](https://huggingface.co/datasets/KantaHayashiAI/ClimbMix-Ja)
+
 ## Citation
 
 ```bibtex
@@ -185,7 +190,5 @@ I am deeply grateful to the **LLM-jp** team for releasing LLM-jp Corpus v4, and 
 ```
 
 ---
-
-**Datasets are available here:** [https://huggingface.co/collections/KantaHayashiAI/climblab-ja-and-climbmix-ja](https://huggingface.co/collections/KantaHayashiAI/climblab-ja-and-climbmix-ja)
 
 *Originally written in Japanese ([original on note](https://note.com/kantahayashiai/n/n44421eb69aae)).*
