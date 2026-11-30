@@ -67,7 +67,7 @@ code,pre,kbd,time,output { font-variant-numeric: tabular-nums; }
 .intro { padding-block: 51px 27px; }
 .intro h1 { font-size: clamp(29px, 4vw, 37px); margin: 0 0 18px; line-height: 1.23; letter-spacing: -.035em; }
 .intro p { max-width: 700px; font-size: 17px; line-height: 1.85; margin-bottom: 18px; }
-.intro-links { display: flex; gap: 23px; font-size: 14px; }
+.intro-links { display: flex; flex-wrap: wrap; gap: 10px 23px; font-size: 14px; }
 .preview-banner { color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 5px 14px; padding-block: 12px; border-block: 1px dashed var(--rule); }
 .preview-banner a { margin-left: auto; white-space: nowrap; }
 .writing-section { padding-block: 35px 68px; }
