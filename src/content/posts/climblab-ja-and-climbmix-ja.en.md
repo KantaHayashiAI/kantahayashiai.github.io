@@ -109,6 +109,8 @@ Separate from the 350M proxy architecture, I compared **ClimbMix-Ja**, **ClimbLa
 - **`Qwen/Qwen3.5-0.8B-Base`:** Continued pretraining (~10B tokens, 1 run each)
 - **`google/gemma-3-270m`:** Continued pretraining (~10B tokens, 3 seeds each)
 
+*(The "LLM-jp" baseline is drawn from a shared subset sampled from the Japanese portion of LLM-jp Corpus v4 in proportion to each source's original token share, from which each model's training budget was taken.)*
+
 ### Held-out BPB scaling: over 3× token efficiency
 
 I tracked equal-weighted Bits Per Byte (BPB) on a held-out evaluation set of 512 documents each from **Aozora Bunko** (Japanese literature), **Wiki40B**, and **Wikinews**.
