@@ -57,13 +57,12 @@ A common pitfall of single-axis filtering (such as filtering strictly by an educ
 5. **Cultural value**
 6. **Creative value**
 
-Documents were then processed through: **clustering into 1,000 fine-grained groups → group-level filtering by mean scores → merging into 20 topic clusters → document-level filtering**. Both the group and document filtering stages enforce three criteria:
+Each document was then embedded with `cl-nagoya/ruri-v3-310m` and processed through: **clustering into 1,000 fine-grained groups with Flash-KMeans → filtering by group mean scores (653 groups retained) → merging into 20 topic clusters via Ward's method → document-level filtering**. Both the group and document stages enforce two criteria:
 
-1. `Quality >= 2`
-2. `Ad-freeness >= 2`
-3. At least one of `{Informational, Educational, Cultural, Creative} >= 3`
+1. `Quality >= 2` and `Ad-freeness >= 2` (both group mean and document level)
+2. At least one of `{Informational, Educational, Cultural, Creative}`: `>= 2` for the group mean, and `>= 3` at the document level
 
-This removes clearly low-quality and ad-heavy pages while retaining diverse documents that are useful along different axes.
+This removes clearly low-quality and ad-heavy pages while retaining diverse documents that are useful along different axes, forming **ClimbLab-Ja**.
 
 ### Step 2: 112-mixture proxy sweep and optimization (ClimbMix-Ja)
 
