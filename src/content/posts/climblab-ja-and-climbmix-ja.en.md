@@ -48,7 +48,7 @@ All experiments were run on JCAHPC's **Miyabi** supercomputer using individually
 
 The starting point is the Japanese portion of [LLM-jp Corpus v4](https://gitlab.llm-jp.nii.ac.jp/datasets/llm-jp-corpus-v4).
 
-A common pitfall of single-axis filtering (such as filtering strictly by an educational score) is collapsing stylistic and topical diversity into textbook-like prose. To avoid this, I distilled annotations from `Qwen3-235B-A22B` into a 6-head `modernbert-ja-130m` classifier that scores each document from 0 to 5 along six axes:
+A common pitfall of single-axis filtering (such as filtering strictly by an educational score) is collapsing stylistic and topical diversity into textbook-like prose. To avoid this, I distilled annotations from `Qwen/Qwen3-235B-A22B-Instruct-2507` into a 6-head `sbintuitions/modernbert-ja-130m` classifier that scores each document from 0 to 5 along six axes:
 
 1. **Quality**
 2. **Ad-freeness** (higher = less promotional)
@@ -78,7 +78,7 @@ To prevent test-set contamination, the search objective equal-weights four stand
 - **KUCI** (train split, `acc_norm`)
 - **ClimbGen-Ja** (custom generation benchmark for mixture search)
 
-Optimizing solely on multiple-choice knowledge tasks risks selecting mixtures that score well on QA while degrading open-ended text generation. At the same time, optimizing directly on `pfgen-bench` would contaminate downstream evaluation. Inspired by `pfgen-bench`, I built **ClimbGen-Ja** as a completely independent benchmark: it spans diverse prompts, generates reference Japanese outputs using `kimi-k3` and `gemma-4-31B`, and scores model generations via n-gram overlap.
+Optimizing solely on multiple-choice knowledge tasks risks selecting mixtures that score well on QA while degrading open-ended text generation. At the same time, optimizing directly on `pfgen-bench` would contaminate downstream evaluation. Inspired by `pfgen-bench`, I built **ClimbGen-Ja** as a completely independent benchmark: it spans diverse prompts, generates reference Japanese outputs using `moonshotai/Kimi-K3` and `google/gemma-4-31B-it`, and scores model generations via n-gram overlap.
 
 From the 112 proxy runs, I trained a TabPFN v2 predictor to map 20-cluster weights to the composite objective and selected the top-scoring mixture out of **100,000 valid candidates** subject to each cluster's available token capacity. Finally, I excluded evaluation/dev overlaps, ran exact deduplication after text normalization on ClimbLab-Ja, and sampled documents to match the target mixture to produce **ClimbMix-Ja**.
 
