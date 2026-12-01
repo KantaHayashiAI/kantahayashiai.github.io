@@ -42,7 +42,7 @@ In terms of scale, **ClimbLab-Ja** contains ~201M documents across 512 Parquet s
 
 The pipeline follows NVIDIA's [Nemotron-CLIMB](https://arxiv.org/abs/2504.13161): organize documents into semantic clusters, train small proxy models across many candidate domain mixtures, and fit a predictor to identify high-performing mixtures under a fixed token budget.
 
-All experiments were run on JCAHPC's **Miyabi** supercomputer using individually secured compute. ClimbLab-Ja was fully self-funded (largely out of my part-time job savings), and the ClimbMix-Ja search additionally drew on fellowship grant support.
+All experiments were run on JCAHPC's **Miyabi** supercomputer (NVIDIA GH200) using individually secured compute. ClimbLab-Ja was fully self-funded (largely out of my part-time job savings), and the ClimbMix-Ja search additionally drew on fellowship grant support.
 
 ### Step 1: 6-axis scoring and 20-cluster curation (ClimbLab-Ja)
 
