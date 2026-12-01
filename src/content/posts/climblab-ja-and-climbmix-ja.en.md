@@ -72,9 +72,9 @@ Using the Nemotron-CLIMB 350M-class proxy architecture (~376M actual parameters,
 
 To prevent test-set contamination, the search objective equal-weights four standardized metrics (three **train-split** benchmarks plus one independent generation benchmark built specifically for the search):
 
-- **JCoLA** (train split, AUC)
-- **JCommonsenseQA** (train split, `acc_norm`)
-- **KUCI** (train split, `acc_norm`)
+- **JCoLA** (linguistic acceptability; train split, AUC)
+- **JCommonsenseQA** (commonsense QA; train split, `acc_norm`)
+- **KUCI** (commonsense inference; train split, `acc_norm`)
 - **ClimbGen-Ja** (custom generation benchmark for mixture search)
 
 Optimizing solely on multiple-choice knowledge tasks risks selecting mixtures that score well on QA while degrading open-ended text generation. At the same time, optimizing directly on `pfgen-bench` would contaminate downstream evaluation. Inspired by `pfgen-bench`, I built **ClimbGen-Ja** as a completely independent benchmark: it spans diverse prompts, generates reference Japanese outputs using `moonshotai/Kimi-K3` and `google/gemma-4-31B-it`, and scores model generations via n-gram overlap.
@@ -121,7 +121,7 @@ On `google/gemma-3-270m` (3-seed mean), the source LLM-jp corpus reaches a BPB o
 
 Downstream performance was evaluated on three held-out axes separate from the mixture search:
 
-1. **6-benchmark Japanese MC average (%):** Equal-weighted accuracy across JCommonsenseQA, KUCI, JBLiMP, JMMLU (4 Japan-specific subjects), XWinograd, and JamC-QA.
+1. **6-benchmark Japanese MC average (%):** Equal-weighted accuracy across JCommonsenseQA (commonsense QA), KUCI (commonsense inference), JBLiMP (grammatical minimal pairs), JMMLU (4 Japan-specific subjects), XWinograd (coreference resolution), and JamC-QA (Japan-specific knowledge).
 2. **Japanese generation (PFGEN):** `pfgen-bench`.
 3. **En→Ja translation (BLEU):** ALT (1,017 sentences).
 
