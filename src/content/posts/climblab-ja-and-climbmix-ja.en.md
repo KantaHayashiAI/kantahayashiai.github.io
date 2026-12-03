@@ -153,6 +153,22 @@ Two patterns stand out:
 
 </details>
 
+<details>
+<summary>Update (Dec 3, 2026): Source-matched calibration baseline (Qwen3.5-0.8B, 1 run)</summary>
+
+To separate coarse source-ratio shifts (e.g., fewer patents and government PDFs) from document-level filtering and cluster mixing, I built **Calibration-Mix** by randomly sampling unfiltered LLM-jp Corpus v4 to match ClimbMix-Ja's 13-source token ratios and ran ~10B-token CPT on `Qwen/Qwen3.5-0.8B-Base` (1 run each):
+
+| Metric | LLM-jp | Calibration-Mix | ClimbLab-Ja | ClimbMix-Ja |
+| :--- | :---: | :---: | :---: | :---: |
+| 6-Task MC Avg (%) ↑ | 55.04 | 55.53 | 56.16 | **56.74** |
+| Held-out BPB Mean ↓ | 0.9491 | 0.9391 | 0.9263 | **0.9200** |
+| PFGEN ↑ | 38.55 | 37.95 | 39.67 | **40.66** |
+| En→Ja BLEU ↑ | 17.64 | 17.65 | 19.67 | **20.57** |
+
+As single-run reference results, matching source ratios alone partially helps 6-task accuracy and BPB, but does not improve PFGEN or En→Ja BLEU; ClimbLab-Ja and ClimbMix-Ja outperform Calibration-Mix across all four metrics.
+
+</details>
+
 ---
 
 ## Limitations of filtering and future directions
