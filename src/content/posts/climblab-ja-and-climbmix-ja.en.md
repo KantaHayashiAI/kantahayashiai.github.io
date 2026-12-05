@@ -1,5 +1,5 @@
 ---
-title: "ClimbLab-Ja and ClimbMix-Ja"
+title: "Releasing ClimbLab-Ja and ClimbMix-Ja"
 subtitle: "Cluster-based curation and mixture optimization for Japanese LLM pretraining"
 description: "Two Japanese LLM pretraining corpora (~361B and ~115B tokens) built via 6-axis scoring and a 112-mixture sweep, matching 10B baseline BPB in ~3.07B tokens."
 slug: "climblab-ja-and-climbmix-ja"
